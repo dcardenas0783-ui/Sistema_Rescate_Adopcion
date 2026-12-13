@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca de componentes UI Kit del Sistema de Gestión de Rescates">
+    <title>UI Kit/Biblioteca | Sistema de Gestión de Rescates</title>
+
+    <!-- Vinculación de los estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Sistema de Gestión de Rescates</h1>
+            <p>Biblioteca de componentes de interfaz de usuario</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="section">
+            <h2>Design System - UI Kit</h2>
+
+            <p class="section-description">
+                Esta biblioteca contiene los componentes visuales
+                reutilizables del Sistema de Gestión de Rescates.
+            </p>
+        </section>
+
+
+        <!--BOTONES -->
+
+        <section class="section">
+
+            <h2>Botones</h2>
+
+            <p class="section-description">
+                Los botones permiten ejecutar acciones dentro
+                del sistema. Se utilizan diferentes estilos
+                según la importancia y el tipo de acción.
+            </p>
+
+            <div class="component-box">
+
+                <button class="btn btn-primary" type="button">
+                    Registrar rescate
+                </button>
+
+                <button class="btn btn-secondary" type="button">
+                    Consultar información
+                </button>
+
+                <button class="btn btn-danger" type="button">
+                    Eliminar registro
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!--FORMULARIOS-->
+
+        <section class="section">
+
+            <h2>Formularios</h2>
+
+            <p class="section-description">
+                Los formularios permiten ingresar información
+                relacionada con los animales rescatados.
+            </p>
+
+            <form class="form-card">
+
+                <div class="form-group">
+                    <label for="nombre">
+                        Nombre del animal
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. Max"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="tipo">
+                        Tipo de animal
+                    </label>
+
+                    <select id="tipo" name="tipo" required>
+
+                        <option value="">
+                            Seleccione una opción
+                        </option>
+
+                        <option value="perro">
+                            Perro
+                        </option>
+
+                        <option value="gato">
+                            Gato
+                        </option>
+
+                        <option value="otro">
+                            Otro
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="ubicacion">
+                        Ubicación del rescate
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ubicacion"
+                        name="ubicacion"
+                        placeholder="Ingrese la ubicación"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="descripcion">
+                        Descripción del caso
+                    </label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="4"
+                        placeholder="Describa la situación del animal"
+                    ></textarea>
+                </div>
+
+
+                <button class="btn btn-primary" type="submit">
+                    Guardar información
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!--TARJETAS-->
+
+        <section class="section">
+
+            <h2>Tarjetas</h2>
+
+            <p class="section-description">
+                Las tarjetas permiten visualizar información
+                importante de los animales registrados en
+                el sistema de rescates.
+            </p>
+
+
+            <div class="cards-container">
+
+                <!-- TARJETA 1 -->
+
+                <article class="card">
+
+                    <div class="card-icon" aria-hidden="true">
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Scrapy</h3>
+
+                        <p>
+                            <strong>Tipo:</strong> Perro
+                        </p>
+
+                        <p>
+                            <strong>Edad:</strong> 2 años
+                        </p>
+
+                        <p>
+                            <strong>Ubicación:</strong> Quito
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            En recuperación
+                        </p>
+
+                        <span class="badge badge-high">
+                            Media
+                        </span>
+
+                    </div>
+
+                    <button class="btn btn-primary" type="button">
+                        Ver información
+                    </button>
+
+                </article>
+
+
+                <!-- TARJETA 2 -->
+
+                <article class="card">
+
+                    <div class="card-icon" aria-hidden="true">
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Gatubela</h3>
+
+                        <p>
+                            <strong>Tipo:</strong> Gato
+                        </p>
+
+                        <p>
+                            <strong>Edad:</strong> 1 año
+                        </p>
+
+                        <p>
+                            <strong>Ubicación:</strong> Loja
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            Disponible para adopción
+                        </p>
+
+                        <span class="badge badge-medium">
+                            Media
+                        </span>
+
+                    </div>
+
+                    <button class="btn btn-primary" type="button">
+                        Ver información
+                    </button>
+
+                </article>
+
+
+                <!-- TARJETA 3 -->
+
+                <article class="card">
+
+                    <div class="card-icon" aria-hidden="true">
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Zeus</h3>
+
+                        <p>
+                            <strong>Tipo:</strong> Perro
+                        </p>
+
+                        <p>
+                            <strong>Edad:</strong> 3 años
+                        </p>
+
+                        <p>
+                            <strong>Ubicación:</strong> Guaranda
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            Adoptado
+                        </p>
+
+                        <span class="badge badge-low">
+                            Baja
+                        </span>
+
+                    </div>
+
+                    <button class="btn btn-primary" type="button">
+                        Ver información
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!--BADGES Y ALERTAS-->
+
+        <section class="section">
+
+            <h2>Alertas y Badges</h2>
+
+            <p class="section-description">
+                Las etiquetas permiten identificar rápidamente
+                el nivel de urgencia y el estado de los casos
+                registrados en el sistema.
+            </p>
+
+
+            <!-- BADGES DE URGENCIA -->
+
+            <h3>Niveles de urgencia</h3>
+
+            <div class="component-box">
+
+                <span class="badge badge-high">
+                    Urgencia alta
+                </span>
+
+                <span class="badge badge-medium">
+                    Urgencia media
+                </span>
+
+                <span class="badge badge-low">
+                    Urgencia baja
+                </span>
+
+            </div>
+
+
+            <!-- BADGES DE ESTADO -->
+
+            <h3>Estados del rescate</h3>
+
+            <div class="component-box">
+
+                <span class="badge badge-success">
+                    Rescatado
+                </span>
+
+                <span class="badge badge-danger">
+                    Pendiente
+                </span>
+
+            </div>
+
+
+            <!-- ALERTAS DEL SISTEMA -->
+
+            <h3>Mensajes de alerta</h3>
+
+            <div class="alert alert-success" role="status">
+
+                <strong>Éxito:</strong>
+                El animal ha sido registrado correctamente.
+
+            </div>
+
+
+            <div class="alert alert-warning" role="status">
+
+                <strong>Advertencia:</strong>
+                El caso requiere seguimiento y atención.
+
+            </div>
+
+
+            <div class="alert alert-error" role="alert">
+
+                <strong>Error:</strong>
+                No se pudo completar el registro del animal.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            2026 UI Kit - Sistema de Control de Rescate y Adopción.
+        </p>
+
+        <p>
+            Promoviendo el cuidado y bienestar animal.
+        </p>
+
+    </footer>
+
+</body>
+</html>
