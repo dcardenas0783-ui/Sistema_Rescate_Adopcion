@@ -1,0 +1,409 @@
+/* VARIABLES DEL DESIGN SYSTEM */
+
+:root {
+    /* Colores principales */
+    --color-primary: #C45D43;
+    --color-primary-dark: #9E4632;
+    --color-secondary: #E9A58D;
+
+    /* Colores de estado */
+    --color-success: #54866A;
+    --color-error: #B94343;
+    --color-warning: #E5A23B;
+
+    /* Colores generales */
+    --color-background: #F8F2EA;
+    --color-white: #FFFFFF;
+    --color-text: #49352E;
+    --color-muted: #806E65;
+    --color-border: #E8D8CD;
+
+    /* Tipografía */
+    --font-main: Arial, Helvetica, sans-serif;
+
+    /* Sombras */
+    --shadow-card: 0 4px 12px rgba(73, 53, 46, 0.08);
+    --shadow-hover: 0 8px 20px rgba(73, 53, 46, 0.12);
+    --shadow-focus: 0 0 0 3px rgba(196, 93, 67, 0.20);
+
+    /* Bordes redondeados */
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+}
+
+/* CONFIGURACIÓN Y MODELO DE CAJAS */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin-inline: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+p {
+    color: var(--color-muted);
+}
+
+
+/* ENCABEZADO */
+
+.header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 35px 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin-bottom: 8px;
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+.header p {
+    color: var(--color-white);
+    margin-bottom: 0;
+}
+
+
+/* SECCIONES DEL UI KIT */
+
+.section {
+    background-color: var(--color-white);
+    margin: 30px 0;
+    padding: 25px;
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+}
+
+.section h2 {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    margin-bottom: 20px;
+}
+
+
+/* BOTONES REUTILIZABLES */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-small);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--color-warning);
+    outline-offset: 3px;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Botón primario */
+
+.btn-primary {
+    background-color: #7656A5;
+    color: #FFFFFF;
+}
+
+.btn-secondary {
+    background-color: #397B91;
+    color: #FFFFFF;
+}
+
+.btn-danger {
+    background-color: #B94343;
+    color: #FFFFFF;
+}
+
+/* Contenedor de botones */
+
+.component-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+}
+
+
+/* FORMULARIOS */
+
+.form-card {
+    max-width: 650px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Estado focus de los campos */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+/* Selector avanzado */
+
+.form-group:has(input:focus),
+.form-group:has(select:focus),
+.form-group:has(textarea:focus) {
+    color: var(--color-primary);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9AA59F;
+}
+
+
+/* TARJETAS */
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+    font-size: 45px;
+    text-align: center;
+    padding: 15px;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-medium);
+    margin-bottom: 15px;
+}
+
+.card-content {
+    flex: 1;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.card .btn {
+    width: 100%;
+}
+
+
+/* BADGES Y ALERTAS */
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Niveles de urgencia */
+
+.badge-high {
+    background-color: #FCE3E5;
+    color: #A92D3B;
+}
+
+.badge-medium {
+    background-color: #FFF0CE;
+    color: #855900;
+}
+
+.badge-low {
+    background-color: #DDF3E5;
+    color: #236B52;
+}
+
+/* Estados del rescate */
+
+.badge-success {
+    background-color: #DDF3E5;
+    color: #236B52;
+}
+
+.badge-danger {
+    background-color: #FCE3E5;
+    color: #A92D3B;
+}
+
+/* Alertas generales */
+
+.alert {
+    padding: 15px 18px;
+    margin: 15px 0;
+    border-radius: var(--radius-small);
+    border-left: 5px solid;
+}
+
+/* Alerta de éxito */
+
+.alert-success {
+    background-color: #E2F4E8;
+    border-color: var(--color-success);
+    color: #205C39;
+}
+
+/* Alerta de advertencia */
+
+.alert-warning {
+    background-color: #FFF3D9;
+    border-color: var(--color-warning);
+    color: #805900;
+}
+
+/* Alerta de error */
+
+.alert-error {
+    background-color: #FCE6E8;
+    border-color: var(--color-error);
+    color: #922D39;
+}
+
+
+.footer {
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+.footer p {
+    color: var(--color-white);
+    margin: 5px;
+    font-size: 14px;
+}
+
+
+/* 10. DISEÑO RESPONSIVE */
+
+/* Tablets */
+
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section {
+        padding: 20px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 520px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .component-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .component-box .btn {
+        width: 100%;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 25px 0;
+    }
+}
