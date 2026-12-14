@@ -1,135 +1,179 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Formulario para reportar animales rescatados">
+    <meta name="description" content="Formulario para registrar animales rescatados">
     <title>Reportar rescate | Rescate y Adopción</title>
+
+    <!--Vincular estilos UI KIT-->
+    <link rel="stylesheet" href="ui-kit/style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Registrar un nuevo rescate</h1>
+    <header class="header">
+        <div class="container">
+            <h1>Registrar un nuevo rescate</h1>
+            <p>Ayúdanos a dar una nueva oportunidad a cada animal.</p>
+        </div>
 
-        <nav aria-label="Navegación principal">
-            <ul>
+        <nav class="navbar" aria-label="Navegación principal">
+            <ul class="nav-list">
                 <li><a href="index.html">Inicio</a></li>
-                <li><a href="reportar.html">Reportar rescate</a></li>
+                <li><a href="reportar.html" class="active" aria-current="page">Reportar rescate</a></li>
                 <li><a href="rescates.html">Ver rescates</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <section>
+    <main class="main-container">
+
+        <section class="section">
             <h2>Formulario de registro</h2>
 
-            <p>
-                Complete los siguientes campos para registrar
-                la información del animal rescatado.
+            <p class="page-intro">
+                Completa los siguientes campos con la información
+                del animal rescatado y de la persona responsable.
             </p>
 
-            <form action="rescates.html" method="get">
+            <form class="form-card" action="rescates.html" method="get">
 
                 <fieldset>
                     <legend>Información del animal</legend>
 
-                    <label for="nombre">Nombre del animal:</label>
-                    <input type="text" id="nombre" name="nombre"
-                           required maxlength="50"
-                           placeholder="Ejemplo: Firulais">
+                    <div class="form-group">
+                        <label for="nombre">Nombre del animal:</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            maxlength="50"
+                            placeholder="Ejemplo: Max"
+                            required>
+                    </div>
 
-                    <br><br>
+                    <div class="form-group">
+                        <label for="tipo">Tipo de animal:</label>
+                        <select id="tipo" name="tipo" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
 
-                    <label for="tipo">Tipo de animal:</label>
-                    <select id="tipo" name="tipo" required>
-                        <option value="">Seleccione una opción</option>
-                        <option value="Perro">Perro</option>
-                        <option value="Gato">Gato</option>
-                        <option value="Otro">Otro</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="edad">Edad (años):</label>
+                        <input
+                            type="number"
+                            id="edad"
+                            name="edad"
+                            min="0"
+                            max="50"
+                            required>
+                    </div>
 
-                    <br><br>
-
-                    <label for="edad">Edad aproximada:</label>
-                    <input type="number" id="edad" name="edad"
-                           min="0" max="50" required>
-
-                    <br><br>
-
-                    <label for="estado">Estado del animal:</label>
-                    <select id="estado" name="estado" required>
-                        <option value="">Seleccione el estado</option>
-                        <option value="En recuperación">En recuperación</option>
-                        <option value="Disponible para adopción">Disponible para adopción</option>
-                        <option value="Adoptado">Adoptado</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="estado">Estado del animal:</label>
+                        <select id="estado" name="estado" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="En recuperación">En recuperación</option>
+                            <option value="Disponible para adopción">Disponible para adopción</option>
+                            <option value="Adoptado">Adoptado</option>
+                        </select>
+                    </div>
                 </fieldset>
-
-                <br>
 
                 <fieldset>
                     <legend>Información del rescate</legend>
 
-                    <label for="fecha">Fecha del rescate:</label>
-                    <input type="date" id="fecha" name="fecha" required>
+                    <div class="form-group">
+                        <label for="fecha">Fecha del rescate:</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
 
-                    <br><br>
+                    <div class="form-group">
+                        <label for="lugar">Lugar del rescate:</label>
+                        <input
+                            type="text"
+                            id="lugar"
+                            name="lugar"
+                            maxlength="100"
+                            placeholder="Ejemplo: Quito, Ecuador"
+                            required>
+                    </div>
 
-                    <label for="lugar">Lugar del rescate:</label>
-                    <input type="text" id="lugar" name="lugar"
-                           required maxlength="100"
-                           placeholder="Ingrese la ubicación">
-
-                    <br><br>
-
-                    <label for="descripcion">Descripción del rescate:</label>
-                    <textarea id="descripcion" name="descripcion"
-                              rows="5" cols="40"
-                              maxlength="500" required
-                              placeholder="Describa cómo fue encontrado el animal"></textarea>
+                    <div class="form-group">
+                        <label for="descripcion">Descripción del rescate:</label>
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="5"
+                            maxlength="500"
+                            placeholder="Describe brevemente las circunstancias del rescate..."
+                            required></textarea>
+                    </div>
                 </fieldset>
-
-                <br>
 
                 <fieldset>
                     <legend>Datos de la persona responsable</legend>
 
-                    <label for="responsable">Nombre completo:</label>
-                    <input type="text" id="responsable" name="responsable"
-                           required maxlength="100">
+                    <div class="form-group">
+                        <label for="responsable">Nombre del responsable:</label>
+                        <input
+                            type="text"
+                            id="responsable"
+                            name="responsable"
+                            maxlength="100"
+                            required>
+                    </div>
 
-                    <br><br>
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico:</label>
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="ejemplo@correo.com"
+                            required>
+                    </div>
 
-                    <label for="correo">Correo electrónico:</label>
-                    <input type="email" id="correo" name="correo"
-                           required placeholder="ejemplo@correo.com">
-
-                    <br><br>
-
-                    <label for="telefono">Número de teléfono:</label>
-                    <input type="tel" id="telefono" name="telefono"
-                           required pattern="[0-9]{10}"
-                           maxlength="10"
-                           title="Ingrese un número de 10 dígitos"
-                           placeholder="0991234567">
+                    <div class="form-group">
+                        <label for="telefono">Teléfono:</label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            title="Ingrese un número de teléfono de 10 dígitos"
+                            placeholder="0987654321"
+                            required>
+                    </div>
                 </fieldset>
 
-                <br>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Registrar rescate
+                    </button>
 
-                <button type="submit">Registrar rescate</button>
-                <button type="reset">Limpiar formulario</button>
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar formulario
+                    </button>
+                </div>
 
             </form>
         </section>
+
     </main>
 
-    <footer>
+    <footer class="footer">
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción.</p>
+        <p>Promoviendo el cuidado y bienestar animal.</p>
     </footer>
 
 </body>
 </html>
-
