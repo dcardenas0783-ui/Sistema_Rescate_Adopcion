@@ -4,107 +4,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Listado de animales rescatados">
+    <meta name="description" content="Listado de animales rescatados y sus estados">
     <title>Rescates registrados | Rescate y Adopción</title>
+
+    <!--Vincular estilos UI KIT-->
+    <link rel="stylesheet" href="ui-kit/style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Registro de animales rescatados</h1>
+    <header class="header">
+        <div class="container">
+            <h1>Registro de animales rescatados</h1>
+            <p>Consulta y seguimiento de los animales registrados.</p>
+        </div>
 
-        <nav aria-label="Navegación principal">
-            <ul>
+        <nav class="navbar" aria-label="Navegación principal">
+            <ul class="nav-list">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="reportar.html">Reportar rescate</a></li>
-                <li><a href="rescates.html">Ver rescates</a></li>
+                <li><a href="rescates.html" class="active" aria-current="page">Ver rescates</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <section>
+    <main class="main-container">
+
+        <section class="section">
             <h2>Listado de rescates</h2>
 
-            <p>
-                A continuación, se presentan algunos ejemplos
-                de animales registrados en el sistema.
+            <p class="page-intro">
+                En esta sección puedes consultar la información
+                de los animales que han sido rescatados.
             </p>
 
-            <table>
-                <caption>Registro de animales rescatados</caption>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <caption>Registro de animales rescatados</caption>
 
-                <thead>
-                    <tr>
-                        <th scope="col">Código</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Tipo</th>
-                        <th scope="col">Edad</th>
-                        <th scope="col">Fecha</th>
-                        <th scope="col">Lugar</th>
-                        <th scope="col">Estado</th>
-                    </tr>
-                </thead>
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Edad</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Lugar</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    <tr>
-                        <td>001</td>
-                        <td>Scrapy</td>
-                        <td>Perro</td>
-                        <td>2 años</td>
-                        <td>10/11/2026</td>
-                        <td>Quito</td>
-                        <td>En recuperación</td>
-                    </tr>
+                    <tbody>
+                        <tr>
+                            <td data-label="Código">001</td>
+                            <td data-label="Nombre">Scrapy</td>
+                            <td data-label="Tipo">Perro</td>
+                            <td data-label="Edad">2 años</td>
+                            <td data-label="Fecha">10/11/2026</td>
+                            <td data-label="Lugar">Quito</td>
+                            <td data-label="Estado">
+                                <span class="badge badge-recovery">En recuperación</span>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td>002</td>
-                        <td>Gatubela</td>
-                        <td>Gato</td>
-                        <td>1 año</td>
-                        <td>11/11/2026</td>
-                        <td>Loja</td>
-                        <td>Disponible para adopción</td>
-                    </tr>
+                        <tr>
+                            <td data-label="Código">002</td>
+                            <td data-label="Nombre">Gatubela</td>
+                            <td data-label="Tipo">Gato</td>
+                            <td data-label="Edad">1 año</td>
+                            <td data-label="Fecha">11/11/2026</td>
+                            <td data-label="Lugar">Loja</td>
+                            <td data-label="Estado">
+                                <span class="badge badge-available">Disponible para adopción</span>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td>003</td>
-                        <td>Zeus</td>
-                        <td>Perro</td>
-                        <td>3 años</td>
-                        <td>12/11/2026</td>
-                        <td>Guaranda</td>
-                        <td>Adoptado</td>
-                    </tr>
-                </tbody>
-            </table>
+                        <tr>
+                            <td data-label="Código">003</td>
+                            <td data-label="Nombre">Zeus</td>
+                            <td data-label="Tipo">Perro</td>
+                            <td data-label="Edad">3 años</td>
+                            <td data-label="Fecha">12/11/2026</td>
+                            <td data-label="Lugar">Guaranda</td>
+                            <td data-label="Estado">
+                                <span class="badge badge-adopted">Adoptado</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
-        <section>
+        <section class="section">
             <h2>Estados de los animales</h2>
 
-            <ul>
-                <li>En recuperación: recibe atención y cuidados.</li>
-                <li>Disponible para adopción: espera un nuevo hogar.</li>
-                <li>Adoptado: ya cuenta con una familia responsable.</li>
-            </ul>
+            <div class="status-list">
+                <article class="card">
+                    <h3>En recuperación</h3>
+                    <p>
+                        El animal se encuentra recibiendo atención
+                        y cuidados después de su rescate.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Disponible para adopción</h3>
+                    <p>
+                        El animal está preparado para encontrar
+                        un hogar responsable.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Adoptado</h3>
+                    <p>
+                        El animal ya cuenta con un nuevo hogar.
+                    </p>
+                </article>
+            </div>
         </section>
 
-        <section>
+        <section class="section">
             <h2>Registrar otro rescate</h2>
+
             <p>
                 Si deseas registrar un nuevo animal rescatado,
                 puedes acceder al formulario.
             </p>
 
-            <a href="reportar.html">Ir a reportar rescate</a>
+            <a href="reportar.html" class="btn btn-primary">
+                Registrar rescate
+            </a>
         </section>
+
     </main>
 
-    <footer>
+    <footer class="footer">
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción.</p>
+        <p>Promoviendo el cuidado y bienestar animal.</p>
     </footer>
 
 </body>
 </html>
-
